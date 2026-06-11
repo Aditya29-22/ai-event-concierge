@@ -7,6 +7,8 @@
 ![OpenRouter AI](https://img.shields.io/badge/OpenRouter_AI-LLMs-purple?logo=openai)
 ![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL-green?logo=supabase)
 
+**Live Demo:** [https://ai-event-concierge-rust.vercel.app/](https://ai-event-concierge-rust.vercel.app/)
+
 ---
 
 ## ✨ Features
