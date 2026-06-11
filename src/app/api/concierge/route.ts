@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 import { VenueProposal } from '@/lib/types';
 
+export const maxDuration = 60; // Allow up to 60 seconds for Vercel Hobby tier
+
 const SYSTEM_PROMPT = `You are an expert corporate event planner and venue consultant with deep knowledge of venues worldwide. 
 
 Given a natural language description of a corporate event, you must:
@@ -78,7 +80,7 @@ export async function POST(request: NextRequest) {
       const errorText = await openRouterRes.text();
       console.error('OpenRouter error:', errorText);
       return NextResponse.json(
-        { success: false, error: 'AI provider error. Please try again.' },
+        { success: false, error: `AI provider error: ${errorText}` },
         { status: 500 }
       );
     }
