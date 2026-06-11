@@ -50,7 +50,9 @@ export async function POST(request: NextRequest) {
     }
 
     // Check for OpenRouter API key
-    const apiKey = process.env.OPENROUTER_API_KEY;
+    const rawApiKey = process.env.OPENROUTER_API_KEY || '';
+    const apiKey = rawApiKey.replace(/['"]/g, '').trim();
+    
     if (!apiKey) {
       return NextResponse.json(
         { success: false, error: 'OpenRouter API key is not configured. Please add OPENROUTER_API_KEY to .env.local' },
